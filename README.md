@@ -12,8 +12,10 @@ Automated CRO analysis combining:
 ### Setup
 1. Create `.env` and set `OPENAI_API_KEY`. Example:
    ```bash
-   OPENAI_API_KEY=...your_key...
-   OPENAI_MODEL=gpt-4o-mini
+   OPENAI_API_KEY=...your_openai_key...
+   ANTHROPIC_API_KEY=...your_anthropic_key...
+   GOOGLE_API_KEY=...your_google_key...
+   OPENAI_MODEL=gemini-2.5-flash
    LANGUAGE=en
    ```
 2. Install deps:
@@ -83,7 +85,7 @@ npm run serve
 ```
 
 ### Model
-Default model is `gpt-4o-mini` per your request. You can override via `OPENAI_MODEL`.
+Default model is `gemini-2.5-flash`. You can override via `OPENAI_MODEL`.
 
 ### Git workflow
 - Initialize repo and make an initial commit:

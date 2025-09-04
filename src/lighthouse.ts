@@ -42,7 +42,9 @@ async function runLH(url: string, formFactor: 'mobile' | 'desktop') {
         ? { mobile: true, width: 390, height: 844, deviceScaleFactor: 2, disabled: false }
         : { mobile: false, width: 1366, height: 768, deviceScaleFactor: 1, disabled: false },
       emulatedUserAgent: formFactor === 'mobile' ? 'mobile' : 'desktop',
-      onlyCategories: ['performance', 'accessibility', 'seo', 'best-practices']
+      onlyCategories: ['performance', 'accessibility', 'seo', 'best-practices'],
+      throttlingMethod: 'provided',       // disable simulated throttling for stability
+      maxWaitForLoad: 120000              // increase timeout to 120s
     }
   };
 

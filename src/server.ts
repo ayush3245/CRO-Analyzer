@@ -22,11 +22,14 @@ app.get('/', async (_req, res) => {
       const runDir = path.join(REPORTS_DIR, run);
       const desktopAbove = fs.existsSync(path.join(runDir, 'desktop-above-the-fold.png'));
       const mobileAbove = fs.existsSync(path.join(runDir, 'mobile-above-the-fold.png'));
+      const hasDesktopReport = fs.existsSync(path.join(runDir, 'analysis-desktop.md'));
+      const hasMobileReport = fs.existsSync(path.join(runDir, 'analysis-mobile.md'));
       return `
 <li>
   <strong>${run}</strong>
   <ul>
-    <li><a href="/reports/${run}/analysis.md" target="_blank">analysis.md</a></li>
+    ${hasDesktopReport ? `<li><a href="/reports/${run}/analysis-desktop.md" target="_blank">analysis-desktop.md</a></li>` : ''}
+    ${hasMobileReport ? `<li><a href="/reports/${run}/analysis-mobile.md" target="_blank">analysis-mobile.md</a></li>` : ''}
     ${desktopAbove ? `<li><a href="/reports/${run}/desktop-above-the-fold.png" target="_blank">desktop above-the-fold</a></li>` : ''}
     ${mobileAbove ? `<li><a href="/reports/${run}/mobile-above-the-fold.png" target="_blank">mobile above-the-fold</a></li>` : ''}
     <li><a href="/reports/${run}/lighthouse-mobile.json" target="_blank">lighthouse-mobile.json</a></li>

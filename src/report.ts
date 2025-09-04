@@ -6,8 +6,9 @@ export function toMarkdown(params: {
   analysis: CROAnalysis;
   lhScores: Array<{ formFactor: 'mobile' | 'desktop'; scores: Record<string, number | undefined> }>;
   imageMap: Record<string, string>;
+  variant?: 'desktop' | 'mobile';
 }) {
-  const { url, analysis, lhScores, imageMap } = params;
+  const { url, analysis, lhScores, imageMap, variant } = params;
 
   const scoreLine = lhScores.map(s => {
     const sc = Object.entries(s.scores)
@@ -30,8 +31,10 @@ export function toMarkdown(params: {
   const quickWins = analysis.quickWins.map(w => `- ${w}`).join('\n');
   const hyps = analysis.hypotheses.map(h => `- ${h}`).join('\n');
 
+  const variantLabel = variant ? ` (${variant})` : '';
+
   return [
-    `# CRO Analysis: ${url}`,
+    `# CRO Analysis${variantLabel}: ${url}`,
     ``,
     `## Technical signals (Lighthouse)`,
     `${scoreLine}`,

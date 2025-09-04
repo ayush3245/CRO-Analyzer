@@ -76,18 +76,27 @@ export async function captureScreenshots(opts: ScreenshotOptions) {
       const context = await browser.newContext({
         viewport: { width: 1366, height: 768 }
       });
+      context.setDefaultNavigationTimeout(90000);
       const page = await context.newPage();
-      await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+      try {
+        await page.goto(url, { waitUntil: 'networkidle', timeout: 20000 });
+      } catch {
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      }
+      await page.waitForSelector('body', { timeout: 10000 }).catch(() => {});
       await safeClick(page, clickSelectors);
       await safeHide(page, hideSelectors);
       if (waitAfterLoadMs) await page.waitForTimeout(waitAfterLoadMs);
-      if (scrollBeforeShot) await doScroll(page);
+      // Ensure we capture true above-the-fold from the top
+      await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
 
       const aboveFold = path.join(outDir, 'desktop-above-the-fold.png');
       await page.setViewportSize({ width: 1366, height: 768 });
       await page.screenshot({ path: aboveFold, fullPage: false });
       results['desktopAbove'] = aboveFold;
 
+      // Optionally scroll the entire page before capturing full-page to trigger lazy content
+      if (scrollBeforeShot) await doScroll(page);
       const full = path.join(outDir, 'desktop-full.png');
       await page.screenshot({ path: full, fullPage });
       results['desktopFull'] = full;
@@ -100,17 +109,27 @@ export async function captureScreenshots(opts: ScreenshotOptions) {
       const context = await browser.newContext({
         ...iPhone
       });
+      context.setDefaultNavigationTimeout(90000);
       const page = await context.newPage();
-      await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+      try {
+        await page.goto(url, { waitUntil: 'networkidle', timeout: 20000 });
+      } catch {
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      }
+      await page.waitForSelector('body', { timeout: 10000 }).catch(() => {});
       await safeClick(page, clickSelectors);
       await safeHide(page, hideSelectors);
       if (waitAfterLoadMs) await page.waitForTimeout(waitAfterLoadMs);
+      // Ensure we capture true above-the-fold from the top
+      await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
 
       const aboveFold = path.join(outDir, 'mobile-above-the-fold.png');
       await page.setViewportSize({ width: 390, height: 844 });
       await page.screenshot({ path: aboveFold, fullPage: false });
       results['mobileAbove'] = aboveFold;
 
+      // Optionally scroll the entire page before capturing full-page to trigger lazy content
+      if (scrollBeforeShot) await doScroll(page);
       const full = path.join(outDir, 'mobile-full.png');
       await page.screenshot({ path: full, fullPage });
       results['mobileFull'] = full;
